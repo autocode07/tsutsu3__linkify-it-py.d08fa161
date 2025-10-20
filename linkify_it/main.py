@@ -179,11 +179,6 @@ class LinkifyIt:
 
         return func
 
-    def _create_match(self, shift):
-        match = Match(self, shift)
-        self._compiled[match.schema]["normalize"](match)
-        return match
-
     def __init__(self, schemas=None, options=None):
         self.default_options = {
             "fuzzy_link": True,
@@ -530,37 +525,6 @@ class LinkifyIt:
             return result
 
         return None
-
-    def tlds(self, list_tlds, keep_old=False):
-        """Load (or merge) new tlds list.
-
-        Those are user for fuzzy links (without prefix) to avoid false positives.
-        By default this algorythm used:
-
-        * hostname with any 2-letter root zones are ok.
-        * biz|com|edu|gov|net|org|pro|web|xxx|aero|asia|coop|info|museum|name|shop|рф
-            are ok.
-        * encoded (`xn--...`) root zones are ok.
-
-        If list is replaced, then exact match for 2-chars root zones will be checked.
-
-        Args:
-            list_tlds (list): list of tlds
-            keep_old (bool): merge with current list if `true` (`false` by default)
-        """
-        _list = list_tlds if isinstance(list_tlds, list) else [list_tlds]
-
-        if not keep_old:
-            self._tlds = _list
-            self._tlds_replaced = True
-            self._compile()
-            return self
-
-        self._tlds.extend(_list)
-        self._tlds = sorted(list(set(self._tlds)), reverse=True)
-
-        self._compile()
-        return self
 
     def _normalize(self, match):
         """Default normalizer (if schema does not define it's own).
