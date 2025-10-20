@@ -154,7 +154,10 @@ class LinkifyIt:
         return 0
 
     def _reset_scan_cache(self):
+        """TODO: Implement this function"""
         self._index = -1
+        self._last_index = -1
+        self._schema = ""
         self._text_cache = ""
 
     def _create_validator(self, regex):
