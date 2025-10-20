@@ -180,9 +180,8 @@ class LinkifyIt:
         return func
 
     def _create_match(self, shift):
-        match = Match(self, shift)
-        self._compiled[match.schema]["normalize"](match)
-        return match
+        """TODO: Implement this function"""
+        pass
 
     def __init__(self, schemas=None, options=None):
         self.default_options = {
