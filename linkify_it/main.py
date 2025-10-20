@@ -416,9 +416,9 @@ class LinkifyIt:
                 self.re["host_fuzzy_test"], text, flags=re.IGNORECASE
             )
             if matched_tld:
-                tld_pos = matched_tld.start(0)
-            else:
                 tld_pos = -1
+            else:
+                tld_pos = matched_tld.start(0)
             if tld_pos >= 0:
                 # if tld is located after found link - no need to check fuzzy pattern
                 if self._index < 0 or tld_pos < self._index:
