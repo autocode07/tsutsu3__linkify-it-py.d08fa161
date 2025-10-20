@@ -174,10 +174,8 @@ class LinkifyIt:
         return func
 
     def _create_normalizer(self):
-        def func(match):
-            self._normalize(match)
-
-        return func
+        """TODO: Implement this function"""
+        return self._normalize
 
     def _create_match(self, shift):
         match = Match(self, shift)
