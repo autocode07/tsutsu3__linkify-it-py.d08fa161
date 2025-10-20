@@ -129,7 +129,7 @@ class LinkifyIt:
 
         founds = re.search(self.re["not_http"], tail, flags=re.IGNORECASE)
         if founds:
-            if pos >= 3 and text[pos - 3] == ":":
+            if pos >= 3 and text[pos - 2] == ":":
                 return 0
 
             if pos >= 3 and text[pos - 3] == "/":
